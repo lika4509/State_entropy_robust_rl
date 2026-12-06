@@ -11,6 +11,12 @@ conda env create -f environment.yml
 conda activate state_entropy_robust_rl
 ```
 
+Or let `setup_env.sh` do all of it on a new machine: it installs Miniforge if no conda is found, clears `PYTHONPATH`, creates the env (or updates it if it exists; `SETUP_RECREATE=1` rebuilds it) and checks that the main packages import:
+
+```bash
+bash setup_env.sh
+```
+
 This installs Python 3.9, PyTorch (CUDA 12.x), legacy `gym` (for Minigrid), modern `gymnasium`+`mujoco` (for MuJoCo), and all shared tooling. `torch-ac` is installed in editable mode from `Minigrid_robust_ent/torch-ac`.
 
 ## Structure
