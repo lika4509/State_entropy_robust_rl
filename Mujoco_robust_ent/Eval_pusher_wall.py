@@ -16,6 +16,9 @@ from torch.utils.tensorboard import SummaryWriter
 from normalize import NormalizeObservation
 import utils
 import argparse
+import csv
+import re
+from pathlib import Path
 from lstm_continuous_action_ppo import Agent
 from tqdm import tqdm
 import pandas as pd
@@ -41,9 +44,17 @@ def parse_args():
     parser.add_argument("--test_seeds", type=list, default=[1,2,3,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20], help="the evaluation seeds")
     parser.add_argument("--network_hidden_size", type=int, default=256, help="the size of the hidden layer in the network")
     parser.add_argument("--load_dir", type=str, default="runs_puck_final", help="The trained agent's directory")
+    parser.add_argument("--checkpoint_dir", type=Path,
+                        help="evaluate one checkpoint directory instead of the legacy sweep")
+    parser.add_argument("--results_csv", type=Path,
+                        help="also update a combined CSV (single-checkpoint mode)")
+    parser.add_argument("--eval_seed", type=int, default=10000,
+                        help="first episode seed in single-checkpoint mode; independent of training seed")
     # to be filled in runtime
 
     args = parser.parse_args()
+    if args.eval_episodes <= 0 or args.eval_steps <= 0:
+        parser.error("eval_episodes and eval_steps must be positive")
     args.wandb_group_name = f"action_entropy_{args.ent_coef}__state_entropy_{args.beta}_fixed_reset"
     return args
 
@@ -71,8 +82,87 @@ def normalize_obs(obs, mean, var):
     epsilon = 1e-8  # small constant to avoid division by zero
     return (obs - mean) / np.sqrt(var + epsilon)
 
+
+def evaluate_checkpoint(args):
+    """Evaluate exactly one episode per reset, in nominal and obstacle tasks."""
+    checkpoint = args.checkpoint_dir.resolve()
+    match = re.fullmatch(
+        r"CustomPusher-v1__(\d+)__alpha_([\d.eE+-]+)_beta_([\d.eE+-]+)"
+        r"_starting_beta_([\d.eE+-]+)_entropy_rollouts_(\d+)", checkpoint.name)
+    if not match:
+        raise ValueError("Expected a checkpoint name produced with --entropy_rollouts")
+    seed, ent, beta, start, group = match.groups()
+    device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
+    with np.load(checkpoint / "agent_normalize.npz", allow_pickle=True) as stats:
+        # Saved arrays are [training environment, observation coordinate].
+        # Average environments, preserving each observation coordinate.
+        mean = np.stack(stats["normalize_mean"]).astype(float).mean(axis=0)
+        var = np.stack(stats["normalize_var"]).astype(float).mean(axis=0)
+    rows = []
+    for wall, xml in [(False, "pusher_v5.xml"), (True, "custom_pusher_red_obstacle.xml")]:
+        random.seed(args.eval_seed)
+        np.random.seed(args.eval_seed)
+        torch.manual_seed(args.eval_seed)
+        torch.backends.cudnn.deterministic = args.torch_deterministic
+        envs = gym.vector.SyncVectorEnv([make_env(
+            "CustomPusher-v1", 0, checkpoint.name, args.gamma,
+            xml_file=str(Path(__file__).parent / "mujoco_local" / xml),
+            horizon=args.eval_steps, success_truncation=True)])
+        try:
+            agent = Agent(envs).to(device)
+            agent.load_state_dict(torch.load(checkpoint / "agent.pth", map_location=device, weights_only=True))
+            agent.eval()
+            rewards, distances, successes = [], [], []
+            for episode in tqdm(range(args.eval_episodes), desc="wall" if wall else "nominal"):
+                obs, _ = envs.reset(seed=args.eval_seed + episode)
+                memory = (torch.zeros(1, 1, agent.lstm.hidden_size, device=device),
+                          torch.zeros(1, 1, agent.lstm.hidden_size, device=device))
+                done = torch.zeros(1, device=device)
+                total_reward = 0.0
+                for step in range(args.eval_steps):
+                    normalized = np.clip(normalize_obs(obs, mean, var), -10, 10)
+                    with torch.no_grad():
+                        action, _, _, _, memory = agent.get_action_and_value(
+                            torch.as_tensor(normalized, dtype=torch.float32, device=device), memory, done)
+                    obs, reward, terminated, truncated, infos = envs.step(action.cpu().numpy())
+                    total_reward += float(reward[0])
+                    if terminated[0] or truncated[0]:
+                        # Gymnasium auto-reset puts terminal metrics in final_info.
+                        info = infos["final_info"][0]
+                        distances.append(float(info["reward_dist"]))
+                        successes.append(float(info["success"]))
+                        break
+                else:
+                    raise RuntimeError("Evaluation horizon ended without terminal metrics")
+                rewards.append(total_reward)
+            rows.append(dict(checkpoint=str(checkpoint), seed=int(seed),
+                             entropy_rollouts=int(group), ent_coef=float(ent),
+                             beta=float(beta), starting_beta=float(start), wall=wall,
+                             eval_seed=args.eval_seed, eval_episodes=args.eval_episodes,
+                             eval_steps=args.eval_steps, reward=float(np.mean(rewards)),
+                             distance=float(np.mean(distances)), success=float(np.mean(successes))))
+            print(f"{checkpoint.name}: wall={wall}, success={np.mean(successes):.3f}")
+        finally:
+            envs.close()
+    for destination in [checkpoint / "evaluation.csv", args.results_csv]:
+        if destination is None:
+            continue
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        existing = []
+        if destination.exists():
+            with destination.open(newline="") as source:
+                existing = [row for row in csv.DictReader(source)
+                            if row["checkpoint"] != str(checkpoint)]
+        with destination.open("w", newline="") as output:
+            writer = csv.DictWriter(output, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(existing + rows)
+
 if __name__ == "__main__":
     args = parse_args()
+    if args.checkpoint_dir:
+        evaluate_checkpoint(args)
+        raise SystemExit(0)
     args.repeats = args.eval_episodes // args.num_envs
     run_name = f"{args.env_id}__{args.seed}__alpha_{args.ent_coef}__beta_{args.beta}"
  

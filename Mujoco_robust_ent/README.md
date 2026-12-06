@@ -42,6 +42,46 @@ bash train_and_evaluate.sh
 
 Models, TensorBoard events, and the eval CSV all land under the `save_dir` set at the top of the script (currently `$HOME/data/mj_results/pusher_puck/`). To skip wandb, remove `--track True` from the script and pass nothing — `--track` defaults to `False`.
 
+## Rollout-group experiment
+
+`--entropy_rollouts` controls how many rollout sequences share an entropy
+estimate; it must divide `--num_envs`. The sweep uses groups 1, 2, 4, 8, 16, 32
+while keeping PPO's batch fixed at 32 x 100 transitions.
+
+Target betas are 7.5, 15, 30, 60, 100, 160 respectively, all starting at 800.
+Values for groups 4-32 come from unverified historical labels; 1-2 are
+extrapolated. The common starting value is our assumption. The policy-entropy
+regularization coefficient is 0.01 for mixed runs and 0.02 for the policy-only
+baseline, matching the original MuJoCo evaluation configs. Both betas are zero
+for the policy-only baseline.
+
+```bash
+cd Mujoco_robust_ent
+bash train_rollout_groups.sh
+# Short execution check:
+TOTAL_TIMESTEPS=3200 EVAL_EPISODES=2 SAVE_DIR=runs_group_smoke bash train_rollout_groups.sh
+```
+
+Defaults: seed 1, five million training steps per policy, and 200 evaluation
+episodes each in nominal and obstacle Pusher. W&B is off. `SEED`,
+`TOTAL_TIMESTEPS`, `EVAL_EPISODES`, and `SAVE_DIR` override these settings.
+
+Outputs default to `$HOME/data/mj_results/rollout_groups`: separate checkpoint
+folders (weights, normalization statistics, TensorBoard events, `evaluation.csv`),
+per-run `.train.log`/`.eval.log`, and combined `results.csv`. Existing run folders
+are rejected; checkpoints are saved only at training completion.
+
+Re-evaluate one checkpoint:
+
+```bash
+python Eval_pusher_wall.py --checkpoint_dir /path/to/run_directory \
+  --eval_episodes 200 --results_csv /path/to/results.csv
+```
+
+Re-evaluation replaces its CSV rows; use one writer at a time. This mode preserves
+per-coordinate normalization and clips observations, correcting the legacy
+evaluator's scalar normalization. Tests: `python test_entropy_groups.py -v`.
+
 ## Where outputs land
 
 ```

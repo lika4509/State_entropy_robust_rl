@@ -15,6 +15,7 @@ from torch.utils.tensorboard import SummaryWriter
 from normalize import NormalizeObservation, NormalizeReward
 from torch.distributions.normal import Normal
 import argparse
+from entropy_groups import rollout_groups, grouped_state_entropy
 import mujoco_local
 import utils
 import torch.nn.functional as F
@@ -39,6 +40,8 @@ def parse_args():
     parser.add_argument("--total_timesteps", type=int, default=5000000, help="total timesteps of the experiments")
     parser.add_argument("--learning_rate", type=float, default=6e-5, help="the learning rate of the optimizer")
     parser.add_argument("--num_envs", type=int, default=32, help="the number of parallel game environments")
+    parser.add_argument("--entropy_rollouts", type=int, default=None,
+                        help="rollout sequences per entropy estimate; defaults to num_envs")
     parser.add_argument("--num_steps", type=int, default=100, help="the number of steps to run in each environment per policy rollout")
     parser.add_argument("--anneal_lr", type=bool, default=True, help="Toggle learning rate annealing for policy and value networks")
     parser.add_argument("--gamma", type=float, default=0.99, help="the discount factor gamma")
@@ -62,6 +65,14 @@ def parse_args():
     parser.add_argument("--minibatch_size", type=int, default=0, help="the mini-batch size (computed in runtime)")
     parser.add_argument("--num_iterations", type=int, default=0, help="the number of iterations (computed in runtime)")
     args = parser.parse_args()
+    explicit_entropy_group = args.entropy_rollouts is not None
+    if args.entropy_rollouts is None:
+        args.entropy_rollouts = args.num_envs
+    try:
+        rollout_groups(args.num_envs, args.entropy_rollouts)
+    except ValueError as error:
+        parser.error(str(error))
+    args.entropy_group_suffix = f"_entropy_rollouts_{args.entropy_rollouts}" if explicit_entropy_group else ""
     args.wandb_group_name = f"action_entropy_{args.ent_coef}__state_entropy_{args.beta}_{args.starting_beta}"
     return args
 
@@ -210,6 +221,7 @@ if __name__ == "__main__":
     args.minibatch_size = int(args.batch_size // args.num_minibatches)
     args.num_iterations = args.total_timesteps // args.batch_size
     run_name = f"{args.env_id}__{args.seed}__alpha_{args.ent_coef}_beta_{args.beta}_starting_beta_{args.starting_beta}"
+    run_name += args.entropy_group_suffix
     if args.save_model and not os.path.exists(f"{args.save_dir}"):
             os.makedirs(f"{args.save_dir}", exist_ok=True)
     if args.track:
@@ -317,11 +329,8 @@ if __name__ == "__main__":
 
         # compute the state entropies:
         puck_pos = unnormed_obs[:, :, 17:19]
-        state_entropies = torch.zeros((args.num_steps, args.num_envs)).to(device)
-        #looping over the envs to save memory, it bearly affects compute time
-        for i in range(args.num_envs):
-            state_entropy = utils.compute_state_entropy(src_feats=puck_pos[:,i],tgt_feats=puck_pos,batch=True,calc_steps=10)
-            state_entropies[:,i] = state_entropy
+        state_entropies = grouped_state_entropy(
+            puck_pos, args.entropy_rollouts, utils.compute_state_entropy)
         
 
         #copute the decayed state entropies:
