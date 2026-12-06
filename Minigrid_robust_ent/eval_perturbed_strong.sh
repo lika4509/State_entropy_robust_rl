@@ -29,12 +29,15 @@ set -euo pipefail
 #   EVAL_MODES           comma-separated mode list, e.g. "rooms,maze_small"
 #   EVAL_RUN_TAG         run-name tag (default: strong)
 #   EVAL_RL_STORAGE      where logs and checkpoint symlinks are written
-#                        (default: <repo>/eval_runs/strong)
-#   EVAL_WANDB_PROJECT   W&B project (default: RobustEnt_Minigrid_PerturbEval_Strong)
+#                        (default: rl-starter-files/rl-starter-files/scripts/
+#                        utils/STORAGE_EVAL_STRONG_<timestamp>_<id>, new on every run)
+#   EVAL_WANDB_PROJECT   W&B project (default: RobustEnt_Minigrid_PerturbEval_Strong_<timestamp>_<id>,
+#                        new on every run)
 #   EVAL_WANDB_MODE      online | offline | disabled (default: online)
 #   EVAL_CONDA_ENV       conda environment (default: state_entropy_robust_rl)
 #   EVAL_PROCS           number of parallel environments per run (default: 8)
-#   EVAL_SKIP_EXISTING   set to 1 to skip checkpoints whose log already has all
+#   EVAL_SKIP_EXISTING   with EVAL_RL_STORAGE and EVAL_WANDB_PROJECT set to an
+#                        earlier run's values, set to 1 to skip checkpoints whose log already has all
 #                        selected eval lines (default: 0)
 #
 # This launches train.py with --resume --frames 0, so no training happens: it
@@ -67,7 +70,12 @@ if [[ ! -d "$CHECKPOINT_ROOT" ]]; then
 fi
 CHECKPOINT_ROOT="$(cd "$CHECKPOINT_ROOT" && pwd)"
 
-EVAL_STORAGE="${EVAL_RL_STORAGE:-$SCRIPT_DIR/eval_runs/strong}"
+# A fresh ID per invocation, in the same format train.py uses for training
+# runs: <timestamp>_<8 hex chars>. It names both the storage folder and the
+# W&B project, so every rerun lands in a new folder and a new project.
+EXPERIMENT_ID="$(date +%Y%m%d_%H%M%S)_$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')"
+
+EVAL_STORAGE="${EVAL_RL_STORAGE:-$SCRIPT_DIR/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_EVAL_STRONG_$EXPERIMENT_ID}"
 mkdir -p "$EVAL_STORAGE"
 EVAL_STORAGE="$(cd "$EVAL_STORAGE" && pwd)"
 
@@ -81,7 +89,7 @@ if [[ "${CONDA_DEFAULT_ENV:-}" != "${EVAL_CONDA_ENV:-state_entropy_robust_rl}" ]
 fi
 
 export RL_STORAGE="$EVAL_STORAGE"
-export WANDB_PROJECT="${EVAL_WANDB_PROJECT:-RobustEnt_Minigrid_PerturbEval_Strong}"
+export WANDB_PROJECT="${EVAL_WANDB_PROJECT:-RobustEnt_Minigrid_PerturbEval_Strong_$EXPERIMENT_ID}"
 export WANDB_MODE="${EVAL_WANDB_MODE:-online}"
 export PYTHONPATH="$SCRIPT_DIR/torch-ac"
 
@@ -145,7 +153,8 @@ for CHECKPOINT in "${CHECKPOINTS[@]}"; do
     fi
 
     mkdir -p "$MODEL_DIR"
-    ln -sfn "$CHECKPOINT" "$MODEL_DIR/status.pt"
+    # Relative link, so it still resolves after a git clone elsewhere.
+    ln -sfn "$(realpath --relative-to="$MODEL_DIR" "$CHECKPOINT")" "$MODEL_DIR/status.pt"
 
     if [[ -f "$MODEL_DIR/experiment.json" ]]; then
         echo "  note: reusing existing eval directory; use a new EVAL_RL_STORAGE to reset." >&2

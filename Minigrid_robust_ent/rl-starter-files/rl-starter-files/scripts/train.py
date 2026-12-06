@@ -363,6 +363,30 @@ agent = utils.Agent(envs[0].observation_space, envs[0].action_space, model_dir,
                 device=device, argmax=False, num_envs=args.procs,
                 use_memory=False, use_text=False)
 agent.acmodel=algo.acmodel
+
+# Eval results also go to two CSV files in the model directory, next to log.csv:
+#   eval.csv           one summary row per mode
+#   eval_episodes.csv  one row per evaluated episode (enough to rebuild the
+#                      success-vs-step-budget curves logged to W&B)
+# Rows are appended, so resuming with more modes adds to the same files.
+EVAL_CSV_COLUMNS = ["mode", "episodes", "return_mean", "return_std", "success_rate",
+                    "length_mean", "timeout_rate", "seed", "beta", "entropy_coef",
+                    "checkpoint_frames"]
+EVAL_EPISODE_CSV_COLUMNS = ["mode", "worker", "episode", "return", "length", "success",
+                            "timeout", "seed", "beta", "entropy_coef", "checkpoint_frames"]
+
+def append_csv_rows(path, columns, rows):
+    write_header = not path.exists() or path.stat().st_size == 0
+    with path.open("a", newline="") as f:
+        writer = csv.writer(f)
+        if write_header:
+            writer.writerow(columns)
+        writer.writerows(rows)
+
+eval_csv_path = Path(model_dir) / "eval.csv"
+eval_episode_csv_path = Path(model_dir) / "eval_episodes.csv"
+run_columns = [args.seed, args.beta, args.entropy_coef, num_frames]
+
 for label, blocked, env_kwargs in tqdm(args.eval_tasks): #different blocked modes
     test_envs = [
         utils.make_env(args.env, 1000 * blocked + j, blocked=blocked, **env_kwargs)
@@ -381,6 +405,8 @@ for label, blocked, env_kwargs in tqdm(args.eval_tasks): #different blocked mode
     lengths = []
     successes = []
     timeouts = []
+    workers = []
+    worker_episodes = []
 
     while min(completed) < args.episodes:
         actions = agent.get_actions(obss)
@@ -399,6 +425,8 @@ for label, blocked, env_kwargs in tqdm(args.eval_tasks): #different blocked mode
                     lengths.append(length)
                     successes.append(float(success))
                     timeouts.append(float(not success and length >= test_envs[i].unwrapped.max_steps))
+                    workers.append(i)
+                    worker_episodes.append(completed[i])
                     completed[i] += 1
                 episode_returns[i] = 0
                 episode_lengths[i] = 0
@@ -413,6 +441,15 @@ for label, blocked, env_kwargs in tqdm(args.eval_tasks): #different blocked mode
     txt_logger.info(
         "Eval {} | episodes {} | return {:.3f} ± {:.3f} | success {:.3f} | length {:.1f} | timeout {:.3f}"
         .format(label, len(returns), return_mean, return_std, success_rate, length_mean, timeout_rate))
+    append_csv_rows(eval_csv_path, EVAL_CSV_COLUMNS, [[
+        label, len(returns), return_mean, return_std, success_rate,
+        length_mean, timeout_rate, *run_columns,
+    ]])
+    append_csv_rows(eval_episode_csv_path, EVAL_EPISODE_CSV_COLUMNS, [
+        [label, worker, episode, ret, int(length), int(success), int(timeout), *run_columns]
+        for worker, episode, ret, length, success, timeout
+        in zip(workers, worker_episodes, returns, lengths, successes, timeouts)
+    ])
 
     # Log success rate as a function of the episode step budget, matching the
     # original evaluation curves: for each budget i, the fraction of episodes
