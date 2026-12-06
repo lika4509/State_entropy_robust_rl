@@ -67,8 +67,8 @@ episodes each in nominal and obstacle Pusher. W&B is off. `SEED`,
 `TOTAL_TIMESTEPS`, `EVAL_EPISODES`, and `SAVE_DIR` override these settings.
 
 Outputs default to `$HOME/data/mj_results/rollout_groups`: separate checkpoint
-folders (weights, normalization statistics, TensorBoard events, `evaluation.csv`),
-per-run `.train.log`/`.eval.log`, and combined `results.csv`. Existing run folders
+folders (weights, normalization statistics, TensorBoard events, `evaluation.csv`,
+`train.log`, `eval.log`), and combined `results.csv`. Existing run folders
 are rejected; checkpoints are saved only at training completion.
 
 Re-evaluate one checkpoint:

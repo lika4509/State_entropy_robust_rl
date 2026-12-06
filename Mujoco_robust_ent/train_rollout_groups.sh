@@ -17,18 +17,18 @@ train_and_evaluate() {
     echo "Run already exists: $save_dir/$name. Choose another SAVE_DIR or SEED." >&2
     return 1
   fi
-  mkdir -p "$save_dir"
+  mkdir -p "$save_dir/$name"
   echo "Training seed=$seed, entropy_rollouts=$group, starting_beta=$start, beta=$beta, ent_coef=$ent"
   python3 -u lstm_continuous_action_ppo.py \
     --seed "$seed" --num_envs 32 --num_steps 100 \
     --entropy_rollouts "$group" \
     --starting_beta "$start" --beta "$beta" --ent_coef "$ent" \
     --total_timesteps "$total_timesteps" --save_dir "$save_dir" \
-    > "$save_dir/$name.train.log" 2>&1
+    > "$save_dir/$name/train.log" 2>&1
   python3 -u Eval_pusher_wall.py \
     --checkpoint_dir "$save_dir/$name" --eval_episodes "$eval_episodes" \
     --results_csv "$save_dir/results.csv" \
-    > "$save_dir/$name.eval.log" 2>&1
+    > "$save_dir/$name/eval.log" 2>&1
 }
 
 for group in 1 2 4 8 16 32; do
