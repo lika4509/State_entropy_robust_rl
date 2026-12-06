@@ -67,7 +67,7 @@ Defaults: seeds 1-25 (175 training runs), five million steps per policy, and
 W&B is off. Set `SEED=1` for one seed. `TOTAL_TIMESTEPS`, `EVAL_EPISODES`, and
 `SAVE_DIR` override the other settings.
 
-Outputs default to `$HOME/data/mj_results/rollout_groups`: separate checkpoint
+Outputs default to `$HOME/work/data/mj_results/rollout_groups_full`: separate checkpoint
 folders (weights, normalization statistics, TensorBoard events, `evaluation.csv`,
 `train.log`, `eval.log`), and combined `results.csv`. Existing run folders
 are rejected; checkpoints are saved only at training completion.

@@ -5,7 +5,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 # Pilot settings: historical beta labels for 4-32; extrapolated for 1-2.
 # Share the released full-group starting temperature across every run.
 starting_beta=800.0
-save_dir="${SAVE_DIR:-$HOME/data/mj_results/rollout_groups}"
+save_dir="${SAVE_DIR:-$HOME/work/data/mj_results/rollout_groups_full}"
 if [[ -n "${SEED:-}" ]]; then
   seeds=("$SEED")
 else
