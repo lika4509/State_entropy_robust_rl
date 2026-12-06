@@ -62,7 +62,7 @@ bash train_rollout_groups.sh
 SEED=1 TOTAL_TIMESTEPS=3200 EVAL_EPISODES=2 SAVE_DIR=runs_group_smoke bash train_rollout_groups.sh
 ```
 
-Defaults: seeds 1-25 (175 training runs), five million steps per policy, and
+Defaults: seeds 1-5 (35 training runs), five million steps per policy, and
 200 evaluation episodes each in nominal and obstacle Pusher. Runs are sequential;
 W&B is off. Set `SEED=1` for one seed. `TOTAL_TIMESTEPS`, `EVAL_EPISODES`, and
 `SAVE_DIR` override the other settings.

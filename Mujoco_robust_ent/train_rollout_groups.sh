@@ -9,7 +9,7 @@ save_dir="${SAVE_DIR:-$HOME/work/data/mj_results/rollout_groups_full}"
 if [[ -n "${SEED:-}" ]]; then
   seeds=("$SEED")
 else
-  seeds=({1..25})
+  seeds=({1..5})
 fi
 total_timesteps="${TOTAL_TIMESTEPS:-5000000}"
 eval_episodes="${EVAL_EPISODES:-200}"
