@@ -1,0 +1,105 @@
+{
+  "wandb_project": "RobustEnt_Minigrid_PerturbEval_All",
+  "wandb_run_id": "eval_all_MiniGrid-EmptyEnv-v0_seed4_beta_0_0alpha_0_0_ep100",
+  "model_dir": "/home/renku/work/State_entropy_robust_rl/Minigrid_robust_ent/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_EVAL_STRONG_20261206_215821_2e03785e/eval_all_MiniGrid-EmptyEnv-v0_seed4_beta_0_0alpha_0_0_ep100",
+  "config": {
+    "algo": "a2c",
+    "env": "MiniGrid-EmptyEnv-v0",
+    "model": "eval_all_MiniGrid-EmptyEnv-v0_seed4_beta_0_0alpha_0_0_ep100",
+    "resume": true,
+    "seed": 4,
+    "log_interval": 1,
+    "save_interval": 10,
+    "procs": 8,
+    "frames": 0,
+    "episodes": 100,
+    "eval_modes": "wall,elbow,random_blocks,reward_shift,wall_random,random_blocks_10,random_blocks_15,random_blocks_20,reward_corners,rooms,maze_small",
+    "num_blocks": 15,
+    "epochs": 4,
+    "batch_size": 256,
+    "frames_per_proc": 100,
+    "discount": 0.99,
+    "lr": 0.001,
+    "gae_lambda": 0.95,
+    "entropy_coef": 0.0,
+    "ent_coef_decay": false,
+    "value_loss_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "optim_eps": 1e-08,
+    "optim_alpha": 0.99,
+    "clip_eps": 0.2,
+    "recurrence": 1,
+    "text": false,
+    "use_entropy_reward": true,
+    "use_value_condition": false,
+    "beta": 0.0,
+    "use_batch": true,
+    "eval_tasks": [
+      [
+        "wall",
+        1,
+        {}
+      ],
+      [
+        "elbow",
+        2,
+        {}
+      ],
+      [
+        "random_blocks",
+        3,
+        {}
+      ],
+      [
+        "reward_shift",
+        4,
+        {}
+      ],
+      [
+        "wall_random",
+        5,
+        {}
+      ],
+      [
+        "random_blocks_10",
+        6,
+        {
+          "num_blocks": 10
+        }
+      ],
+      [
+        "random_blocks_15",
+        6,
+        {
+          "num_blocks": 15
+        }
+      ],
+      [
+        "random_blocks_20",
+        6,
+        {
+          "num_blocks": 20
+        }
+      ],
+      [
+        "reward_corners",
+        7,
+        {}
+      ],
+      [
+        "rooms",
+        8,
+        {}
+      ],
+      [
+        "maze_small",
+        9,
+        {}
+      ]
+    ],
+    "wandb_group": "beta:0.0_alpha:0.0",
+    "mem": false,
+    "wandb_project": "RobustEnt_Minigrid_PerturbEval_All",
+    "storage_dir": "/home/renku/work/State_entropy_robust_rl/Minigrid_robust_ent/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_EVAL_STRONG_20261206_215821_2e03785e"
+  }
+}

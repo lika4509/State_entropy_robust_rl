@@ -1,0 +1,53 @@
+rl-starter-files/rl-starter-files/scripts/train.py --algo a2c --env MiniGrid-EmptyEnv-v0 --model eval_all_MiniGrid-EmptyEnv-v0_seed8_beta_0_0alpha_0_0_ep100 --resume --frames 0 --episodes 100 --procs 8 --seed 8 --beta 0.0 --entropy-coef 0.0 --eval-modes wall,elbow,random_blocks,reward_shift,wall_random,random_blocks_10,random_blocks_15,random_blocks_20,reward_corners,rooms,maze_small
+
+Namespace(algo='a2c', env='MiniGrid-EmptyEnv-v0', model='eval_all_MiniGrid-EmptyEnv-v0_seed8_beta_0_0alpha_0_0_ep100', resume=True, seed=8, log_interval=1, save_interval=10, procs=8, frames=0, episodes=100, eval_modes='wall,elbow,random_blocks,reward_shift,wall_random,random_blocks_10,random_blocks_15,random_blocks_20,reward_corners,rooms,maze_small', num_blocks=15, epochs=4, batch_size=256, frames_per_proc=100, discount=0.99, lr=0.001, gae_lambda=0.95, entropy_coef=0.0, ent_coef_decay=False, value_loss_coef=0.5, max_grad_norm=0.5, optim_eps=1e-08, optim_alpha=0.99, clip_eps=0.2, recurrence=1, text=False, use_entropy_reward=True, use_value_condition=False, beta=0.0, use_batch=True, eval_tasks=[('wall', 1, {}), ('elbow', 2, {}), ('random_blocks', 3, {}), ('reward_shift', 4, {}), ('wall_random', 5, {}), ('random_blocks_10', 6, {'num_blocks': 10}), ('random_blocks_15', 6, {'num_blocks': 15}), ('random_blocks_20', 6, {'num_blocks': 20}), ('reward_corners', 7, {}), ('rooms', 8, {}), ('maze_small', 9, {})], wandb_group='beta:0.0_alpha:0.0', mem=False, wandb_project='RobustEnt_Minigrid_PerturbEval_All', storage_dir='/home/renku/work/State_entropy_robust_rl/Minigrid_robust_ent/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_EVAL_STRONG_20261206_215821_2e03785e')
+
+Device: cuda
+
+Environments loaded
+
+Training status loaded
+
+Observations preprocessor loaded
+Model loaded
+
+ACModel(
+  (image_conv): Sequential(
+    (0): Conv2d(3, 16, kernel_size=(2, 2), stride=(1, 1))
+    (1): ReLU()
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+    (3): Conv2d(16, 32, kernel_size=(2, 2), stride=(1, 1))
+    (4): ReLU()
+    (5): Conv2d(32, 64, kernel_size=(2, 2), stride=(1, 1))
+    (6): ReLU()
+  )
+  (actor): Sequential(
+    (0): Linear(in_features=64, out_features=64, bias=True)
+    (1): Tanh()
+    (2): Linear(in_features=64, out_features=3, bias=True)
+  )
+  (critic): Sequential(
+    (0): Linear(in_features=64, out_features=64, bias=True)
+    (1): Tanh()
+    (2): Linear(in_features=64, out_features=1, bias=True)
+  )
+  (extr_critic): Sequential(
+    (0): Linear(in_features=64, out_features=64, bias=True)
+    (1): Tanh()
+    (2): Linear(in_features=64, out_features=1, bias=True)
+  )
+)
+
+Optimizer loaded
+
+Eval wall | episodes 800 | return 0.004 ± 0.055 | success 0.007 | length 199.2 | timeout 0.993
+Eval elbow | episodes 800 | return 0.314 ± 0.417 | success 0.385 | length 138.7 | timeout 0.615
+Eval random_blocks | episodes 800 | return 0.290 ± 0.430 | success 0.315 | length 142.6 | timeout 0.685
+Eval reward_shift | episodes 800 | return 0.000 ± 0.000 | success 0.000 | length 200.0 | timeout 1.000
+Eval wall_random | episodes 800 | return 0.262 ± 0.417 | success 0.285 | length 148.1 | timeout 0.715
+Eval random_blocks_10 | episodes 800 | return 0.073 ± 0.249 | success 0.083 | length 185.5 | timeout 0.917
+Eval random_blocks_15 | episodes 800 | return 0.016 ± 0.118 | success 0.018 | length 196.9 | timeout 0.983
+Eval random_blocks_20 | episodes 800 | return 0.007 ± 0.077 | success 0.007 | length 198.7 | timeout 0.993
+Eval reward_corners | episodes 800 | return 0.932 ± 0.036 | success 1.000 | length 15.1 | timeout 0.000
+Eval rooms | episodes 800 | return 0.063 ± 0.196 | success 0.100 | length 188.3 | timeout 0.900
+Eval maze_small | episodes 800 | return 0.000 ± 0.000 | success 0.000 | length 200.0 | timeout 1.000
