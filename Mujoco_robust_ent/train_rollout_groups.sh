@@ -3,9 +3,10 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 # Pilot settings: historical beta labels for 4-32; extrapolated for 1-2.
-# Share the released full-group starting temperature across every run.
-starting_beta=800.0
-save_dir="${SAVE_DIR:-$HOME/work/data/mj_results/rollout_groups_full}"
+# Previous experiment: share the released full-group starting temperature across every run.
+# starting_beta=800.0
+# Scale the starting temperature with each target beta.
+save_dir="${SAVE_DIR:-$HOME/work/data/mj_results/rollout_groups_scaled_start}"
 if [[ -n "${SEED:-}" ]]; then
   seeds=("$SEED")
 else
@@ -37,6 +38,7 @@ train_and_evaluate() {
 
 for seed in "${seeds[@]}"; do
   for group in 1 2 4 8 16 32; do
+    if [[ "${SKIP_UNCHANGED:-0}" == 1 && "$group" == 32 ]]; then continue; fi
     case "$group" in
       1)  beta=7.5 ;;
       2)  beta=15.0 ;;
@@ -45,9 +47,13 @@ for seed in "${seeds[@]}"; do
       16) beta=100.0 ;;
       32) beta=160.0 ;;
     esac
+    # starting_beta=800.0  # Previous experiment: same starting beta for all groups.
+    starting_beta=$(python3 -c 'import sys; print(5 * float(sys.argv[1]))' "$beta")
     train_and_evaluate "$group" "$beta" "$starting_beta" 0.01
   done
 
   # Policy-only baseline: state-entropy reward is zero throughout.
-  train_and_evaluate 32 0.0 0.0 0.02
+  if [[ "${SKIP_UNCHANGED:-0}" != 1 ]]; then
+    train_and_evaluate 32 0.0 0.0 0.02
+  fi
 done

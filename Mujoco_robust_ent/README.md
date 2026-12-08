@@ -48,9 +48,10 @@ Models, TensorBoard events, and the eval CSV all land under the `save_dir` set a
 estimate; it must divide `--num_envs`. The sweep uses groups 1, 2, 4, 8, 16, 32
 while keeping PPO's batch fixed at 32 x 100 transitions.
 
-Target betas are 7.5, 15, 30, 60, 100, 160 respectively, all starting at 800.
+Target betas are 7.5, 15, 30, 60, 100, 160 respectively; starting beta is five
+times each target (37.5, 75, 150, 300, 500, 800).
 Values for groups 4-32 come from unverified historical labels; 1-2 are
-extrapolated. The common starting value is our assumption. The policy-entropy
+extrapolated. The starting-temperature ratio is our assumption. The policy-entropy
 regularization coefficient is 0.01 for mixed runs and 0.02 for the policy-only
 baseline, matching the original MuJoCo evaluation configs. Both betas are zero
 for the policy-only baseline.
@@ -58,6 +59,8 @@ for the policy-only baseline.
 ```bash
 cd Mujoco_robust_ent
 bash train_rollout_groups.sh
+# Follow-up: reuse previous group-32 and policy-only results (25 new runs).
+SKIP_UNCHANGED=1 bash train_rollout_groups.sh
 # Short execution check:
 SEED=1 TOTAL_TIMESTEPS=3200 EVAL_EPISODES=2 SAVE_DIR=runs_group_smoke bash train_rollout_groups.sh
 ```
@@ -66,8 +69,10 @@ Defaults: seeds 1-5 (35 training runs), five million steps per policy, and
 200 evaluation episodes each in nominal and obstacle Pusher. Runs are sequential;
 W&B is off. Set `SEED=1` for one seed. `TOTAL_TIMESTEPS`, `EVAL_EPISODES`, and
 `SAVE_DIR` override the other settings.
+`SKIP_UNCHANGED=1` skips group 32 and policy-only; their previous CSV results
+remain in the original experiment and are not copied into the new output.
 
-Outputs default to `$HOME/work/data/mj_results/rollout_groups_full`: separate checkpoint
+Outputs default to `$HOME/work/data/mj_results/rollout_groups_scaled_start`: separate checkpoint
 folders (weights, normalization statistics, TensorBoard events, `evaluation.csv`,
 `train.log`, `eval.log`), and combined `results.csv`. Existing run folders
 are rejected; checkpoints are saved only at training completion.
