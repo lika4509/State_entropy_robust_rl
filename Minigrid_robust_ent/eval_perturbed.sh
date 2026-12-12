@@ -7,7 +7,7 @@ set -euo pipefail
 #   bash eval_perturbed.sh [CHECKPOINT_ROOT] [EPISODES_PER_WORKER]
 #
 # Defaults:
-#   CHECKPOINT_ROOT     = rl-starter-files/rl-starter-files/scripts/utils/STORAGE_NEW
+#   CHECKPOINT_ROOT     = rl-starter-files/rl-starter-files/scripts/utils/STORAGE_20261123_030107_e3e130c7
 #   EPISODES_PER_WORKER = 5
 #
 # The default root contains all 20 seeds x 3 beta/alpha configurations (60
@@ -31,7 +31,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-CHECKPOINT_ROOT="${1:-$SCRIPT_DIR/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_NEW}"
+CHECKPOINT_ROOT="${1:-$SCRIPT_DIR/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_20261123_030107_e3e130c7}"
 EPISODES="${2:-5}"
 
 if [[ ! -d "$CHECKPOINT_ROOT" ]]; then

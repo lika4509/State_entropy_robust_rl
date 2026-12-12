@@ -75,32 +75,33 @@ $RL_STORAGE/
     └── events.out.tfevents.*   # TensorBoard stream
 ```
 
-Direct `train.py` invocations also generate unique default projects and storage roots. Model subfolder names keep the original format, such as `MiniGrid-EmptyEnv-v0_seed1_beta_0.07alpha_0.01`. An explicit `--model` overrides that subfolder name. Evaluation/visualization still use the legacy `STORAGE_NEW/` fallback: set `RL_STORAGE` to the new experiment's root when loading its policies. Use an absolute path for evaluation so resolution is independent of the working directory.
+Direct `train.py` invocations also generate unique default projects and storage roots. Model subfolder names keep the original format, such as `MiniGrid-EmptyEnv-v0_seed1_beta_0.07alpha_0.01`. An explicit `--model` overrides that subfolder name. Direct Python evaluation and visualization use the legacy `STORAGE_NEW/` fallback. Set `RL_STORAGE` when loading other policies directly.
 
 ## Evaluating existing checkpoints on perturbed environments
+
+For the **full no-decay evaluation**, run this from the repository root.
+
+```bash
+cd Minigrid_robust_ent
+bash eval_perturbed_strong.sh --all
+```
+
+This evaluates all 60 checkpoints in `STORAGE_20261123_030107_e3e130c7` on all 11 modes with 100 episodes per worker (800 per mode and checkpoint with 8 workers). Leave `EVAL_RL_STORAGE` and `EVAL_WANDB_PROJECT` unset for a fresh output directory and W&B project. The launcher prints both at startup.
+
+Both launchers default to these no-decay checkpoints. For the four original modes, use the following examples.
 
 `eval_perturbed.sh` evaluates a checkpoint root on the four perturbation modes without retraining. It scans `<checkpoint_root>/*/status.pt`, reads the seed, beta and alpha from each model directory name, and starts one W&B run per checkpoint. From the repository root:
 
 ```bash
 cd Minigrid_robust_ent
 bash eval_perturbed.sh \
-  "$PWD/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_NEW" \
+  "$PWD/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_20261123_030107_e3e130c7" \
   5
 ```
 
 The second argument is the number of episodes **per worker**; with the default 8 workers, `5` means 40 episodes per perturbation mode and checkpoint. Use `5` for a quick check and `100` for the full evaluation:
 
 ```bash
-bash eval_perturbed.sh \
-  "$PWD/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_NEW" \
-  100
-```
-
-To evaluate the newer Nov 23 checkpoint set, pass its root and keep its outputs separate:
-
-```bash
-EVAL_RL_STORAGE="$PWD/eval_runs/2026" \
-EVAL_WANDB_PROJECT="RobustEnt_Minigrid_PerturbEval_2026" \
 bash eval_perturbed.sh \
   "$PWD/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_20261123_030107_e3e130c7" \
   100
@@ -112,8 +113,8 @@ Useful environment variables:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `EVAL_RL_STORAGE` | `./eval_runs` | Eval logs and checkpoint symlinks |
-| `EVAL_WANDB_PROJECT` | `RobustEnt_Minigrid_PerturbEval` | W&B project; created on first run |
+| `EVAL_RL_STORAGE` | `scripts/utils/STORAGE_EVAL_<id>` | Eval logs and checkpoint symlinks |
+| `EVAL_WANDB_PROJECT` | `RobustEnt_Minigrid_PerturbEval_<id>` | W&B project; created on first run |
 | `EVAL_WANDB_MODE` | `online` | Set to `disabled` for a local-only test |
 | `EVAL_PROCS` | `8` | Parallel environments per checkpoint |
 | `EVAL_CONDA_ENV` | `state_entropy_robust_rl` | Conda environment to activate |
@@ -123,7 +124,7 @@ Use separate `EVAL_RL_STORAGE` and `EVAL_WANDB_PROJECT` values for different che
 
 ## Evaluating the stronger perturbations
 
-`eval_perturbed_strong.sh` runs only the new stronger modes; the original four modes and `eval_perturbed.sh` are unchanged. By default it evaluates each checkpoint on five tasks:
+Without arguments, `eval_perturbed_strong.sh` evaluates five stronger tasks with 5 episodes per worker.
 
 - `wall_random`: random straight wall, either partial or full with one gap.
 - `random_blocks_10`, `random_blocks_15`, `random_blocks_20`: dense random blocks, rejection-sampled until the goal is reachable.
@@ -135,19 +136,11 @@ From `Minigrid_robust_ent/`:
 
 ```bash
 bash eval_perturbed_strong.sh \
-  "$PWD/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_NEW" \
+  "$PWD/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_20261123_030107_e3e130c7" \
   5
 ```
 
 As with the original launcher, the second argument is episodes **per worker**. With the default 8 workers, `5` means 40 episodes per task; use `100` for the full evaluation:
-
-```bash
-bash eval_perturbed_strong.sh \
-  "$PWD/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_NEW" \
-  100
-```
-
-For the newer Nov 23 checkpoint set:
 
 ```bash
 bash eval_perturbed_strong.sh \
@@ -177,7 +170,7 @@ bash eval_perturbed_strong.sh \
   "rooms,maze_small"
 ```
 
-Defaults are `EVAL_RL_STORAGE=./eval_runs/strong`, `EVAL_WANDB_PROJECT=RobustEnt_Minigrid_PerturbEval_Strong` and `EVAL_RUN_TAG=strong`. Use a distinct `EVAL_RUN_TAG` when selecting a different mode subset, otherwise the new results reuse the default strong run names. The same overrides as the original launcher apply: `EVAL_WANDB_MODE`, `EVAL_PROCS`, `EVAL_CONDA_ENV` and `EVAL_SKIP_EXISTING`. The skip check requires all selected eval lines in `log.txt`. The default five-task run takes roughly 1.25–2× the runtime of the original four-mode launcher.
+The same environment overrides apply. The strong launcher uses `STORAGE_EVAL_STRONG_<id>` and `RobustEnt_Minigrid_PerturbEval_Strong_<id>`. The skip check requires all selected eval lines in `log.txt`. The default five-task run takes roughly 1.25–2× the runtime of the original four-mode launcher.
 
 All new wall, block, room and maze layouts are checked with BFS before use, so every evaluated layout has a path from the start to the goal. Layouts are sampled from the per-environment seed and reset counter, so rerunning with the same checkpoint root, `EVAL_PROCS` and `EVAL_EPISODES` produces the same layouts.
 

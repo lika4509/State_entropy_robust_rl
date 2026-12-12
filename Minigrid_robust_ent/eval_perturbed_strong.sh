@@ -15,12 +15,13 @@ set -euo pipefail
 # The original modes and eval_perturbed.sh are unchanged.
 #
 # Usage:
+#   bash eval_perturbed_strong.sh --all  # All 11 modes, 100 episodes per worker, no-decay checkpoints
 #   bash eval_perturbed_strong.sh [CHECKPOINT_ROOT] [EPISODES_PER_WORKER] [MODES]
 #
 # MODES is a comma-separated list and overrides EVAL_MODES.
 #
 # Defaults:
-#   CHECKPOINT_ROOT     = rl-starter-files/rl-starter-files/scripts/utils/STORAGE_NEW
+#   CHECKPOINT_ROOT     = rl-starter-files/rl-starter-files/scripts/utils/STORAGE_20261123_030107_e3e130c7
 #   EPISODES_PER_WORKER = 5
 #   MODES               = wall_random,random_blocks_10,random_blocks_15,
 #                         random_blocks_20,reward_corners
@@ -45,7 +46,16 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-CHECKPOINT_ROOT="${1:-$SCRIPT_DIR/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_NEW}"
+if [[ "${1:-}" == "--all" ]]; then
+    if (( $# != 1 )); then
+        echo "Usage: bash eval_perturbed_strong.sh --all" >&2
+        exit 1
+    fi
+    set -- "" 100 "wall,elbow,random_blocks,reward_shift,wall_random,random_blocks_10,random_blocks_15,random_blocks_20,reward_corners,rooms,maze_small"
+    EVAL_RUN_TAG="${EVAL_RUN_TAG:-all_no_decay}"
+fi
+
+CHECKPOINT_ROOT="${1:-$SCRIPT_DIR/rl-starter-files/rl-starter-files/scripts/utils/STORAGE_20261123_030107_e3e130c7}"
 EPISODES="${2:-5}"
 
 DEFAULT_EVAL_MODES="wall_random,random_blocks_10,random_blocks_15,random_blocks_20,reward_corners"
