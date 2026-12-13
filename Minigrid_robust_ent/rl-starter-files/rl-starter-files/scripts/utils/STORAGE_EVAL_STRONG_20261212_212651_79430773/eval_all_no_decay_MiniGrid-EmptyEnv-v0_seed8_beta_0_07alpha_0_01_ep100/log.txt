@@ -44,7 +44,7 @@ Eval wall | episodes 800 | return 0.823 ± 0.080 | success 1.000 | length 39.3 |
 Eval elbow | episodes 800 | return 0.726 ± 0.263 | success 0.922 | length 59.2 | timeout 0.077
 Eval random_blocks | episodes 800 | return 0.561 ± 0.346 | success 0.776 | length 92.7 | timeout 0.224
 Eval reward_shift | episodes 800 | return 0.928 ± 0.033 | success 1.000 | length 16.0 | timeout 0.000
-Eval wall_random | episodes 800 | return 0.365 ± 0.383 | success 0.516 | length 130.5 | timeout 0.484
+Eval wall_random | episodes 800 | return 0.652 ± 0.317 | success 0.849 | length 74.0 | timeout 0.151
 Eval random_blocks_10 | episodes 800 | return 0.501 ± 0.344 | success 0.744 | length 105.2 | timeout 0.256
 Eval random_blocks_15 | episodes 800 | return 0.361 ± 0.341 | success 0.588 | length 132.9 | timeout 0.412
 Eval random_blocks_20 | episodes 800 | return 0.239 ± 0.313 | success 0.419 | length 156.3 | timeout 0.581

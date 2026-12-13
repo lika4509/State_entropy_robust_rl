@@ -126,7 +126,7 @@ Use separate `EVAL_RL_STORAGE` and `EVAL_WANDB_PROJECT` values for different che
 
 Without arguments, `eval_perturbed_strong.sh` evaluates five stronger tasks with 5 episodes per worker.
 
-- `wall_random`: random straight wall, either partial or full with one gap.
+- `wall_random`: the `wall` shape (vertical, 5 cells) at a random column and start row.
 - `random_blocks_10`, `random_blocks_15`, `random_blocks_20`: dense random blocks, rejection-sampled until the goal is reachable.
 - `reward_corners`: one goal in the top-right `(8,1)` or bottom-left `(1,8)`, never the training corner.
 
