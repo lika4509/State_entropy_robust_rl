@@ -1,0 +1,252 @@
+method,cell_pair,episodes,total,percent
+Unregularized,"[[1, 1], [2, 1]]",3800,4000,95.0
+Unregularized,"[[5, 1], [6, 1]]",3800,4000,95.0
+Unregularized,"[[6, 1], [7, 1]]",3800,4000,95.0
+Unregularized,"[[8, 7], [8, 8]]",3800,4000,95.0
+Unregularized,"[[8, 1], [8, 2]]",3800,4000,95.0
+Unregularized,"[[8, 6], [8, 7]]",3800,4000,95.0
+Unregularized,"[[8, 4], [8, 5]]",3800,4000,95.0
+Unregularized,"[[4, 1], [5, 1]]",3800,4000,95.0
+Unregularized,"[[8, 3], [8, 4]]",3800,4000,95.0
+Unregularized,"[[2, 1], [3, 1]]",3800,4000,95.0
+Unregularized,"[[3, 1], [4, 1]]",3800,4000,95.0
+Unregularized,"[[7, 1], [8, 1]]",3800,4000,95.0
+Unregularized,"[[8, 5], [8, 6]]",3800,4000,95.0
+Unregularized,"[[8, 2], [8, 3]]",3800,4000,95.0
+Unregularized,"[[4, 8], [5, 8]]",200,4000,5.0
+Unregularized,"[[1, 2], [1, 3]]",200,4000,5.0
+Unregularized,"[[6, 8], [7, 8]]",200,4000,5.0
+Unregularized,"[[5, 8], [6, 8]]",200,4000,5.0
+Unregularized,"[[1, 4], [1, 5]]",200,4000,5.0
+Unregularized,"[[7, 8], [8, 8]]",200,4000,5.0
+Unregularized,"[[1, 3], [1, 4]]",200,4000,5.0
+Unregularized,"[[1, 6], [1, 7]]",200,4000,5.0
+Unregularized,"[[1, 7], [1, 8]]",200,4000,5.0
+Unregularized,"[[3, 8], [4, 8]]",200,4000,5.0
+Unregularized,"[[2, 8], [3, 8]]",200,4000,5.0
+Unregularized,"[[1, 5], [1, 6]]",200,4000,5.0
+Unregularized,"[[1, 1], [1, 2]]",200,4000,5.0
+Unregularized,"[[1, 8], [2, 8]]",200,4000,5.0
+Policy entropy,"[[1, 1], [2, 1]]",3866,4000,96.65
+Policy entropy,"[[2, 1], [3, 1]]",3686,4000,92.15
+Policy entropy,"[[8, 7], [8, 8]]",2933,4000,73.325
+Policy entropy,"[[8, 6], [8, 7]]",2841,4000,71.025
+Policy entropy,"[[3, 1], [4, 1]]",2838,4000,70.95
+Policy entropy,"[[4, 1], [5, 1]]",2725,4000,68.125
+Policy entropy,"[[8, 5], [8, 6]]",2635,4000,65.875
+Policy entropy,"[[5, 1], [6, 1]]",2582,4000,64.55
+Policy entropy,"[[8, 4], [8, 5]]",2414,4000,60.35
+Policy entropy,"[[8, 3], [8, 4]]",2398,4000,59.95
+Policy entropy,"[[6, 1], [7, 1]]",2287,4000,57.175
+Policy entropy,"[[8, 2], [8, 3]]",2225,4000,55.625
+Policy entropy,"[[7, 1], [8, 1]]",1977,4000,49.425
+Policy entropy,"[[8, 1], [8, 2]]",1967,4000,49.175
+Policy entropy,"[[7, 8], [8, 8]]",1067,4000,26.675
+Policy entropy,"[[6, 8], [7, 8]]",906,4000,22.65
+Policy entropy,"[[3, 1], [3, 2]]",858,4000,21.45
+Policy entropy,"[[3, 4], [3, 5]]",854,4000,21.35
+Policy entropy,"[[3, 2], [3, 3]]",853,4000,21.325
+Policy entropy,"[[3, 3], [3, 4]]",830,4000,20.75
+Policy entropy,"[[3, 5], [3, 6]]",771,4000,19.275
+Policy entropy,"[[5, 8], [6, 8]]",767,4000,19.175
+Policy entropy,"[[3, 6], [3, 7]]",690,4000,17.25
+Policy entropy,"[[4, 8], [5, 8]]",671,4000,16.775
+Policy entropy,"[[3, 8], [4, 8]]",665,4000,16.625
+Policy entropy,"[[3, 7], [3, 8]]",631,4000,15.775
+Policy entropy,"[[7, 1], [7, 2]]",320,4000,8.0
+Policy entropy,"[[6, 1], [6, 2]]",304,4000,7.6
+Policy entropy,"[[6, 2], [6, 3]]",273,4000,6.825
+Policy entropy,"[[7, 2], [8, 2]]",267,4000,6.675
+Policy entropy,"[[6, 3], [6, 4]]",260,4000,6.5
+Policy entropy,"[[7, 2], [7, 3]]",259,4000,6.475
+Policy entropy,"[[6, 4], [6, 5]]",256,4000,6.4
+Policy entropy,"[[7, 3], [7, 4]]",246,4000,6.15
+Policy entropy,"[[7, 4], [7, 5]]",234,4000,5.85
+Policy entropy,"[[7, 5], [8, 5]]",222,4000,5.55
+Policy entropy,"[[6, 2], [7, 2]]",208,4000,5.2
+Policy entropy,"[[7, 6], [8, 6]]",206,4000,5.15
+Policy entropy,"[[2, 1], [2, 2]]",205,4000,5.125
+Policy entropy,"[[7, 5], [7, 6]]",203,4000,5.075
+Policy entropy,"[[6, 5], [6, 6]]",192,4000,4.8
+Policy entropy,"[[6, 5], [7, 5]]",191,4000,4.775
+Policy entropy,"[[7, 3], [8, 3]]",180,4000,4.5
+Policy entropy,"[[6, 6], [7, 6]]",179,4000,4.475
+Policy entropy,"[[7, 6], [7, 7]]",176,4000,4.4
+Policy entropy,"[[5, 2], [6, 2]]",169,4000,4.225
+Policy entropy,"[[6, 3], [7, 3]]",168,4000,4.2
+Policy entropy,"[[2, 2], [2, 3]]",163,4000,4.075
+Policy entropy,"[[7, 7], [7, 8]]",161,4000,4.025
+Policy entropy,"[[6, 6], [6, 7]]",154,4000,3.85
+Policy entropy,"[[1, 1], [1, 2]]",152,4000,3.8
+Policy entropy,"[[5, 3], [6, 3]]",152,4000,3.8
+Policy entropy,"[[5, 1], [5, 2]]",148,4000,3.7
+Policy entropy,"[[4, 6], [5, 6]]",145,4000,3.625
+Policy entropy,"[[3, 6], [4, 6]]",144,4000,3.6
+Policy entropy,"[[5, 6], [6, 6]]",142,4000,3.55
+Policy entropy,"[[4, 3], [5, 3]]",141,4000,3.525
+Policy entropy,"[[6, 7], [6, 8]]",139,4000,3.475
+Policy entropy,"[[4, 2], [5, 2]]",136,4000,3.4
+Policy entropy,"[[5, 5], [6, 5]]",127,4000,3.175
+Policy entropy,"[[3, 5], [4, 5]]",123,4000,3.075
+Policy entropy,"[[4, 5], [5, 5]]",118,4000,2.95
+Policy entropy,"[[5, 2], [5, 3]]",117,4000,2.925
+Policy entropy,"[[4, 1], [4, 2]]",115,4000,2.875
+Policy entropy,"[[2, 3], [2, 4]]",112,4000,2.8
+Policy entropy,"[[5, 3], [5, 4]]",101,4000,2.525
+Policy entropy,"[[5, 7], [5, 8]]",99,4000,2.475
+Policy entropy,"[[2, 4], [2, 5]]",99,4000,2.475
+Policy entropy,"[[5, 4], [5, 5]]",98,4000,2.45
+Policy entropy,"[[2, 2], [3, 2]]",97,4000,2.425
+Policy entropy,"[[5, 6], [5, 7]]",96,4000,2.4
+Policy entropy,"[[3, 2], [4, 2]]",93,4000,2.325
+Policy entropy,"[[7, 7], [8, 7]]",92,4000,2.3
+Policy entropy,"[[5, 5], [5, 6]]",89,4000,2.225
+Policy entropy,"[[2, 3], [3, 3]]",88,4000,2.2
+Policy entropy,"[[1, 2], [1, 3]]",83,4000,2.075
+Policy entropy,"[[3, 3], [4, 3]]",83,4000,2.075
+Policy entropy,"[[6, 7], [7, 7]]",77,4000,1.925
+Policy entropy,"[[3, 7], [4, 7]]",73,4000,1.825
+Policy entropy,"[[2, 5], [2, 6]]",72,4000,1.8
+Policy entropy,"[[4, 2], [4, 3]]",68,4000,1.7
+Policy entropy,"[[4, 7], [5, 7]]",67,4000,1.675
+Policy entropy,"[[1, 2], [2, 2]]",64,4000,1.6
+Policy entropy,"[[5, 7], [6, 7]]",63,4000,1.575
+Policy entropy,"[[1, 3], [1, 4]]",63,4000,1.575
+Policy entropy,"[[2, 6], [3, 6]]",59,4000,1.475
+Policy entropy,"[[1, 4], [1, 5]]",49,4000,1.225
+Policy entropy,"[[2, 6], [2, 7]]",49,4000,1.225
+Policy entropy,"[[1, 3], [2, 3]]",48,4000,1.2
+Policy entropy,"[[2, 5], [3, 5]]",41,4000,1.025
+Policy entropy,"[[2, 8], [3, 8]]",38,4000,0.95
+Policy entropy,"[[1, 5], [1, 6]]",37,4000,0.925
+Policy entropy,"[[2, 7], [2, 8]]",37,4000,0.925
+Policy entropy,"[[1, 6], [2, 6]]",34,4000,0.85
+Policy entropy,"[[7, 4], [8, 4]]",32,4000,0.8
+Policy entropy,"[[2, 4], [3, 4]]",29,4000,0.725
+Policy entropy,"[[1, 4], [2, 4]]",21,4000,0.525
+Policy entropy,"[[1, 5], [2, 5]]",18,4000,0.45
+Policy entropy,"[[6, 4], [7, 4]]",15,4000,0.375
+Policy entropy,"[[2, 7], [3, 7]]",15,4000,0.375
+Policy entropy,"[[4, 7], [4, 8]]",6,4000,0.15
+Policy entropy,"[[4, 5], [4, 6]]",4,4000,0.1
+Policy entropy,"[[1, 7], [2, 7]]",4,4000,0.1
+Policy entropy,"[[1, 6], [1, 7]]",3,4000,0.075
+Policy entropy,"[[5, 4], [6, 4]]",2,4000,0.05
+Policy entropy,"[[4, 4], [4, 5]]",2,4000,0.05
+Policy entropy,"[[4, 3], [4, 4]]",2,4000,0.05
+Policy entropy,"[[3, 4], [4, 4]]",2,4000,0.05
+Policy entropy,"[[1, 8], [2, 8]]",1,4000,0.025
+Policy entropy,"[[1, 7], [1, 8]]",1,4000,0.025
+Policy entropy,"[[4, 6], [4, 7]]",1,4000,0.025
+State + policy entropy,"[[1, 1], [2, 1]]",2560,4000,64.0
+State + policy entropy,"[[8, 7], [8, 8]]",2107,4000,52.675
+State + policy entropy,"[[7, 8], [8, 8]]",1893,4000,47.325
+State + policy entropy,"[[2, 1], [3, 1]]",1618,4000,40.45
+State + policy entropy,"[[1, 1], [1, 2]]",1513,4000,37.825
+State + policy entropy,"[[8, 6], [8, 7]]",1348,4000,33.7
+State + policy entropy,"[[6, 8], [7, 8]]",1302,4000,32.55
+State + policy entropy,"[[1, 2], [1, 3]]",1281,4000,32.025
+State + policy entropy,"[[4, 5], [5, 5]]",1073,4000,26.825
+State + policy entropy,"[[3, 5], [4, 5]]",1032,4000,25.8
+State + policy entropy,"[[5, 5], [6, 5]]",1018,4000,25.45
+State + policy entropy,"[[3, 1], [4, 1]]",1016,4000,25.4
+State + policy entropy,"[[2, 2], [2, 3]]",993,4000,24.825
+State + policy entropy,"[[2, 1], [2, 2]]",985,4000,24.625
+State + policy entropy,"[[2, 3], [2, 4]]",909,4000,22.725
+State + policy entropy,"[[2, 4], [2, 5]]",861,4000,21.525
+State + policy entropy,"[[5, 5], [5, 6]]",853,4000,21.325
+State + policy entropy,"[[6, 5], [7, 5]]",847,4000,21.175
+State + policy entropy,"[[3, 4], [3, 5]]",834,4000,20.85
+State + policy entropy,"[[6, 6], [6, 7]]",827,4000,20.675
+State + policy entropy,"[[5, 6], [6, 6]]",818,4000,20.45
+State + policy entropy,"[[4, 1], [5, 1]]",816,4000,20.4
+State + policy entropy,"[[5, 4], [5, 5]]",809,4000,20.225
+State + policy entropy,"[[6, 5], [6, 6]]",807,4000,20.175
+State + policy entropy,"[[1, 3], [1, 4]]",807,4000,20.175
+State + policy entropy,"[[6, 6], [7, 6]]",804,4000,20.1
+State + policy entropy,"[[3, 3], [3, 4]]",792,4000,19.8
+State + policy entropy,"[[7, 7], [8, 7]]",786,4000,19.65
+State + policy entropy,"[[5, 3], [5, 4]]",762,4000,19.05
+State + policy entropy,"[[6, 7], [7, 7]]",736,4000,18.4
+State + policy entropy,"[[5, 6], [5, 7]]",732,4000,18.3
+State + policy entropy,"[[7, 6], [8, 6]]",722,4000,18.05
+State + policy entropy,"[[2, 3], [3, 3]]",718,4000,17.95
+State + policy entropy,"[[4, 6], [5, 6]]",702,4000,17.55
+State + policy entropy,"[[3, 2], [3, 3]]",690,4000,17.25
+State + policy entropy,"[[3, 6], [4, 6]]",680,4000,17.0
+State + policy entropy,"[[7, 6], [7, 7]]",671,4000,16.775
+State + policy entropy,"[[6, 7], [6, 8]]",668,4000,16.7
+State + policy entropy,"[[3, 3], [4, 3]]",655,4000,16.375
+State + policy entropy,"[[2, 5], [3, 5]]",655,4000,16.375
+State + policy entropy,"[[6, 4], [6, 5]]",641,4000,16.025
+State + policy entropy,"[[8, 5], [8, 6]]",640,4000,16.0
+State + policy entropy,"[[5, 8], [6, 8]]",626,4000,15.65
+State + policy entropy,"[[4, 3], [5, 3]]",621,4000,15.525
+State + policy entropy,"[[7, 7], [7, 8]]",612,4000,15.3
+State + policy entropy,"[[3, 1], [3, 2]]",610,4000,15.25
+State + policy entropy,"[[7, 5], [8, 5]]",607,4000,15.175
+State + policy entropy,"[[6, 3], [6, 4]]",606,4000,15.15
+State + policy entropy,"[[7, 5], [7, 6]]",591,4000,14.775
+State + policy entropy,"[[5, 7], [6, 7]]",576,4000,14.4
+State + policy entropy,"[[1, 4], [1, 5]]",572,4000,14.3
+State + policy entropy,"[[1, 3], [2, 3]]",556,4000,13.9
+State + policy entropy,"[[5, 7], [5, 8]]",536,4000,13.4
+State + policy entropy,"[[5, 2], [5, 3]]",492,4000,12.3
+State + policy entropy,"[[2, 5], [2, 6]]",454,4000,11.35
+State + policy entropy,"[[2, 6], [3, 6]]",447,4000,11.175
+State + policy entropy,"[[2, 2], [3, 2]]",446,4000,11.15
+State + policy entropy,"[[5, 1], [6, 1]]",441,4000,11.025
+State + policy entropy,"[[3, 5], [3, 6]]",429,4000,10.725
+State + policy entropy,"[[6, 2], [6, 3]]",421,4000,10.525
+State + policy entropy,"[[3, 2], [4, 2]]",409,4000,10.225
+State + policy entropy,"[[4, 2], [5, 2]]",400,4000,10.0
+State + policy entropy,"[[4, 7], [5, 7]]",385,4000,9.625
+State + policy entropy,"[[3, 7], [4, 7]]",376,4000,9.4
+State + policy entropy,"[[1, 2], [2, 2]]",362,4000,9.05
+State + policy entropy,"[[5, 1], [5, 2]]",355,4000,8.875
+State + policy entropy,"[[7, 4], [7, 5]]",349,4000,8.725
+State + policy entropy,"[[5, 3], [6, 3]]",341,4000,8.525
+State + policy entropy,"[[7, 3], [7, 4]]",338,4000,8.45
+State + policy entropy,"[[1, 5], [1, 6]]",312,4000,7.8
+State + policy entropy,"[[2, 4], [3, 4]]",310,4000,7.75
+State + policy entropy,"[[6, 1], [6, 2]]",278,4000,6.95
+State + policy entropy,"[[1, 4], [2, 4]]",270,4000,6.75
+State + policy entropy,"[[5, 2], [6, 2]]",257,4000,6.425
+State + policy entropy,"[[4, 2], [4, 3]]",254,4000,6.35
+State + policy entropy,"[[2, 7], [3, 7]]",248,4000,6.2
+State + policy entropy,"[[1, 5], [2, 5]]",244,4000,6.1
+State + policy entropy,"[[7, 2], [7, 3]]",233,4000,5.825
+State + policy entropy,"[[4, 1], [4, 2]]",214,4000,5.35
+State + policy entropy,"[[3, 4], [4, 4]]",205,4000,5.125
+State + policy entropy,"[[2, 6], [2, 7]]",200,4000,5.0
+State + policy entropy,"[[3, 6], [3, 7]]",191,4000,4.775
+State + policy entropy,"[[4, 4], [5, 4]]",190,4000,4.75
+State + policy entropy,"[[1, 6], [2, 6]]",190,4000,4.75
+State + policy entropy,"[[4, 3], [4, 4]]",187,4000,4.675
+State + policy entropy,"[[4, 4], [4, 5]]",183,4000,4.575
+State + policy entropy,"[[6, 1], [7, 1]]",159,4000,3.975
+State + policy entropy,"[[6, 3], [7, 3]]",141,4000,3.525
+State + policy entropy,"[[7, 1], [7, 2]]",138,4000,3.45
+State + policy entropy,"[[1, 6], [1, 7]]",121,4000,3.025
+State + policy entropy,"[[6, 2], [7, 2]]",112,4000,2.8
+State + policy entropy,"[[4, 8], [5, 8]]",107,4000,2.675
+State + policy entropy,"[[1, 7], [2, 7]]",100,4000,2.5
+State + policy entropy,"[[3, 8], [4, 8]]",96,4000,2.4
+State + policy entropy,"[[5, 4], [6, 4]]",90,4000,2.25
+State + policy entropy,"[[4, 5], [4, 6]]",76,4000,1.9
+State + policy entropy,"[[2, 8], [3, 8]]",59,4000,1.475
+State + policy entropy,"[[3, 7], [3, 8]]",47,4000,1.175
+State + policy entropy,"[[2, 7], [2, 8]]",43,4000,1.075
+State + policy entropy,"[[4, 6], [4, 7]]",37,4000,0.925
+State + policy entropy,"[[6, 4], [7, 4]]",33,4000,0.825
+State + policy entropy,"[[8, 4], [8, 5]]",31,4000,0.775
+State + policy entropy,"[[8, 3], [8, 4]]",27,4000,0.675
+State + policy entropy,"[[1, 8], [2, 8]]",25,4000,0.625
+State + policy entropy,"[[1, 7], [1, 8]]",23,4000,0.575
+State + policy entropy,"[[7, 3], [8, 3]]",19,4000,0.475
+State + policy entropy,"[[7, 2], [8, 2]]",17,4000,0.425
+State + policy entropy,"[[8, 2], [8, 3]]",16,4000,0.4
+State + policy entropy,"[[7, 1], [8, 1]]",15,4000,0.375
+State + policy entropy,"[[4, 7], [4, 8]]",10,4000,0.25
+State + policy entropy,"[[7, 4], [8, 4]]",6,4000,0.15
+State + policy entropy,"[[8, 1], [8, 2]]",6,4000,0.15
