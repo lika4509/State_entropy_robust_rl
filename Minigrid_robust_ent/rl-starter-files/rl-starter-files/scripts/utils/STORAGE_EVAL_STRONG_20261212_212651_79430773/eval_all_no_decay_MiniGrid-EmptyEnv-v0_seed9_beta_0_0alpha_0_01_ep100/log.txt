@@ -40,11 +40,11 @@ ACModel(
 
 Optimizer loaded
 
-Eval wall | episodes 800 | return 0.000 ± 0.000 | success 0.000 | length 200.0 | timeout 1.000
+Eval wall | episodes 800 | return 0.005 ± 0.058 | success 0.009 | length 199.1 | timeout 0.991
 Eval elbow | episodes 800 | return 0.470 ± 0.421 | success 0.585 | length 108.6 | timeout 0.415
 Eval random_blocks | episodes 800 | return 0.360 ± 0.423 | success 0.435 | length 129.7 | timeout 0.565
 Eval reward_shift | episodes 800 | return 0.349 ± 0.354 | success 0.580 | length 135.4 | timeout 0.420
-Eval wall_random | episodes 800 | return 0.650 ± 0.383 | success 0.756 | length 72.4 | timeout 0.244
+Eval wall_random | episodes 800 | return 0.446 ± 0.444 | success 0.511 | length 112.2 | timeout 0.489
 Eval random_blocks_10 | episodes 800 | return 0.198 ± 0.337 | success 0.279 | length 162.3 | timeout 0.721
 Eval random_blocks_15 | episodes 800 | return 0.098 ± 0.245 | success 0.154 | length 181.7 | timeout 0.846
 Eval random_blocks_20 | episodes 800 | return 0.041 ± 0.161 | success 0.071 | length 192.5 | timeout 0.929

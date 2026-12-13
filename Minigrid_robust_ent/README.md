@@ -107,7 +107,7 @@ bash eval_perturbed.sh \
   100
 ```
 
-Each checkpoint is evaluated on `wall`, `elbow`, `random_blocks` and `reward_shift`. The script uses `train.py --resume --frames 0`, so it loads the checkpoint but does not train. Progress and per-mode summaries are written to `<EVAL_RL_STORAGE>/<run_name>/log.txt`. W&B receives `Evaluation/<mode>_success_rate` plotted against `<mode>_eval_step`: the fraction of episodes that reach the goal within each step budget, matching the original evaluation curves. A full 60-checkpoint run with `100` episodes per worker typically takes several hours.
+Each checkpoint is evaluated on `wall`, `elbow`, `random_blocks` and `reward_shift`. `wall` follows Ashlag et al. (2025), App. B and Fig. 4(b): each episode samples a column x0 = 2..7 (not the first or last interior column) and places a vertical wall in rows 1..5 of that column, attached to the top. The script uses `train.py --resume --frames 0`, so it loads the checkpoint but does not train. Progress and per-mode summaries are written to `<EVAL_RL_STORAGE>/<run_name>/log.txt`. W&B receives `Evaluation/<mode>_success_rate` plotted against `<mode>_eval_step`: the fraction of episodes that reach the goal within each step budget, matching the original evaluation curves. A full 60-checkpoint run with `100` episodes per worker typically takes several hours.
 
 Useful environment variables:
 
@@ -126,7 +126,7 @@ Use separate `EVAL_RL_STORAGE` and `EVAL_WANDB_PROJECT` values for different che
 
 Without arguments, `eval_perturbed_strong.sh` evaluates five stronger tasks with 5 episodes per worker.
 
-- `wall_random`: the `wall` shape (vertical, 5 cells) at a random column and start row.
+- `wall_random`: a 5-cell straight wall (vertical or horizontal) connected to the outer wall, either sticking out of it with one end like the `wall` perturbation or lying flat along it; drawn uniformly from the 36 such layouts that do not cover the start or goal.
 - `random_blocks_10`, `random_blocks_15`, `random_blocks_20`: dense random blocks, rejection-sampled until the goal is reachable.
 - `reward_corners`: one goal in the top-right `(8,1)` or bottom-left `(1,8)`, never the training corner.
 

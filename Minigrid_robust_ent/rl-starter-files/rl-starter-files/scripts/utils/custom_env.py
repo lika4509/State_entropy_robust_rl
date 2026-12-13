@@ -89,25 +89,36 @@ class EmptyEnv(MiniGridEnv):
         return False
 
     def _random_wall_cells(self, rng, width, height, goal, length=5):
-        """Sample the fixed `wall` (vertical, 5 cells) at a random position.
+        """Sample a 5-cell straight wall connected to the outer wall.
 
-        The shape matches ``blocked == 1``; only the column and the starting
-        row are random. Columns 1 and width-2 are excluded so the wall never
-        sits in the start or goal column.
+        Candidates are all vertical and horizontal 5-cell walls inside the
+        grid that touch the outer wall: either sticking out of it with one
+        end (like the `wall` perturbation, ``blocked == 1``: vertical, rows
+        1..5, attached to the top) or lying flat along it. Walls covering the start or the goal
+        are excluded. One candidate is drawn uniformly; on the 10x10 grid
+        there are 36 (6 sticking out of each side, 12 lying flat).
         """
         start = self.agent_start_pos or (1, 1)
+        inner_x, inner_y = range(1, width - 1), range(1, height - 1)
 
-        for _ in range(100):
-            x = rng.randint(2, width - 2)               # 2..width-3
-            y0 = rng.randint(1, height - 1 - length + 1)  # wall fits inside
-            cells = {(x, y0 + i) for i in range(length)}
+        def touches_outer_wall(cells):
+            return any(x in (1, width - 2) or y in (1, height - 2) for x, y in cells)
 
-            if start in cells or goal in cells:
-                continue
-            if self._is_solvable(cells, start, goal, width, height):
-                return cells
-
-        return set()
+        candidates = []
+        for x in inner_x:
+            for y0 in range(1, height - 1 - length + 1):
+                candidates.append({(x, y0 + i) for i in range(length)})    # vertical
+        for y in inner_y:
+            for x0 in range(1, width - 1 - length + 1):
+                candidates.append({(x0 + i, y) for i in range(length)})    # horizontal
+        candidates = [
+            c for c in candidates
+            if touches_outer_wall(c) and start not in c and goal not in c
+            and self._is_solvable(c, start, goal, width, height)
+        ]
+        if not candidates:
+            return set()
+        return candidates[rng.randint(len(candidates))]
 
     def _dense_block_cells(self, rng, width, height, num_blocks, goal):
         """Sample random block cells and reject layouts that block the goal."""
@@ -241,10 +252,13 @@ class EmptyEnv(MiniGridEnv):
         
         
         if self.blocked == 1:
-             x_blocked=4
-             blocks= [(x_blocked,5),(x_blocked,4),(x_blocked,3),(x_blocked,2),(x_blocked,1)]
-             for i in range(len(blocks)):
-                self.grid.set(blocks[i][0],blocks[i][1],Wall())
+            # Wall perturbation as in Ashlag et al. (2025), App. B, Fig. 4(b):
+            # a random column x0, excluding the first and last interior
+            # columns (x0 = 2..width-3), with a vertical wall in rows 1..5
+            # attached to the top (5 cells, as drawn in Fig. 4(b)).
+            x0 = rng.randint(2, width - 2)
+            for y in range(1, 6):
+                self.grid.set(x0, y, Wall())
 
         elif self.blocked == 2:
             y_blocked = rng.randint(1, height-5)
@@ -266,7 +280,7 @@ class EmptyEnv(MiniGridEnv):
                 self.grid.set(random_points[i][0],random_points[i][1],Wall())
 
         elif self.blocked == 5:
-            # The fixed `wall` (blocked == 1) shape at a random position.
+            # 5-cell wall connected to the outer wall (36 layouts, uniform).
             goal = (width - 2, height - 2)
             for x, y in self._random_wall_cells(rng, width, height, goal):
                 self.grid.set(x, y, Wall())

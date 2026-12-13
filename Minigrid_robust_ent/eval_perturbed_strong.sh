@@ -4,7 +4,7 @@ set -euo pipefail
 # Evaluate checkpoints on selectable stronger perturbation modes.
 #
 # Available modes:
-#   wall_random          fixed wall shape (vertical, 5 cells) at a random position
+#   wall_random          5-cell wall connected to the outer wall (36 layouts, uniform)
 #   random_blocks_10     dense random blocks, 10 cells
 #   random_blocks_15     dense random blocks, 15 cells
 #   random_blocks_20     dense random blocks, 20 cells
