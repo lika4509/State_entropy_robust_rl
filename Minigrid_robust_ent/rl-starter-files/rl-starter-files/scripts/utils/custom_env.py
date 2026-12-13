@@ -88,38 +88,22 @@ class EmptyEnv(MiniGridEnv):
                 queue.append((nx, ny))
         return False
 
-    def _random_wall_cells(self, rng, width, height, goal):
-        """Sample a random straight wall, either partial or full with one gap."""
+    def _random_wall_cells(self, rng, width, height, goal, length=5):
+        """Sample the fixed `wall` (vertical, 5 cells) at a random position.
+
+        The shape matches ``blocked == 1``; only the column and the starting
+        row are random. Columns 1 and width-2 are excluded so the wall never
+        sits in the start or goal column.
+        """
         start = self.agent_start_pos or (1, 1)
 
         for _ in range(100):
-            vertical = rng.rand() < 0.5
-            full = rng.rand() < 0.5
-            cells = set()
+            x = rng.randint(2, width - 2)               # 2..width-3
+            y0 = rng.randint(1, height - 1 - length + 1)  # wall fits inside
+            cells = {(x, y0 + i) for i in range(length)}
 
-            if vertical:
-                x = rng.randint(3, width - 3)
-                if full:
-                    gap_y = rng.randint(2, height - 2)
-                    cells = {
-                        (x, y) for y in range(1, height - 1) if y != gap_y
-                    }
-                else:
-                    length = rng.randint(5, min(7, height - 3) + 1)
-                    y0 = rng.randint(1, height - length)
-                    cells = {(x, y0 + i) for i in range(length)}
-            else:
-                y = rng.randint(3, height - 3)
-                if full:
-                    gap_x = rng.randint(2, width - 2)
-                    cells = {
-                        (x, y) for x in range(1, width - 1) if x != gap_x
-                    }
-                else:
-                    length = rng.randint(5, min(7, width - 3) + 1)
-                    x0 = rng.randint(1, width - length)
-                    cells = {(x0 + i, y) for i in range(length)}
-
+            if start in cells or goal in cells:
+                continue
             if self._is_solvable(cells, start, goal, width, height):
                 return cells
 
@@ -282,7 +266,7 @@ class EmptyEnv(MiniGridEnv):
                 self.grid.set(random_points[i][0],random_points[i][1],Wall())
 
         elif self.blocked == 5:
-            # Random straight wall: partial, or full with exactly one gap.
+            # The fixed `wall` (blocked == 1) shape at a random position.
             goal = (width - 2, height - 2)
             for x, y in self._random_wall_cells(rng, width, height, goal):
                 self.grid.set(x, y, Wall())
