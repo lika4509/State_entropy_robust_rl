@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\caption{Mean MuJoCo Pusher success rates (\%) across five training seeds, with 96\% confidence intervals in brackets. Each policy was evaluated over 200 episodes per environment. Both schedules share the $K=32$ runs and the policy entropy baseline.}
+\label{tab:pusher_results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Rollouts ($K$)} & \textbf{Warm-up} & \textbf{Nominal} & \textbf{Perturbed} \\
+\midrule
+1 & Fixed & 18.10 [0.00, 68.65] & 0.20 [0.00, 0.80] \\
+1 & Scaled & 82.30 [38.00, 100.00] & 1.80 [0.00, 7.20] \\
+\addlinespace[2pt]
+2 & Fixed & 78.30 [59.25, 97.35] & 0.30 [0.00, 1.20] \\
+2 & Scaled & 95.90 [88.43, 100.00] & 1.20 [0.00, 2.95] \\
+\addlinespace[2pt]
+4 & Fixed & 84.70 [64.40, 100.00] & 0.10 [0.00, 0.40] \\
+4 & Scaled & 79.50 [35.10, 100.00] & 0.90 [0.00, 2.93] \\
+\addlinespace[2pt]
+8 & Fixed & 93.50 [84.80, 100.00] & 8.40 [1.25, 15.55] \\
+8 & Scaled & 97.80 [96.26, 99.34] & 13.50 [0.00, 32.95] \\
+\addlinespace[2pt]
+16 & Fixed & 93.10 [87.13, 99.07] & 15.80 [0.00, 32.40] \\
+16 & Scaled & 94.50 [88.05, 100.00] & 20.00 [0.00, 50.46] \\
+\addlinespace[2pt]
+32 & Both & 94.00 [90.12, 97.88] & 28.20 [0.00, 58.88] \\
+\midrule
+Policy entropy & -- & 88.50 [76.98, 100.00] & 4.70 [0.00, 18.79] \\
+\bottomrule
+\end{tabular}
+\end{table}

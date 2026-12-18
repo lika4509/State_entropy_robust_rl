@@ -79,12 +79,14 @@ def plot(groups, total, output, report=False):
     if report:
         from matplotlib.lines import Line2D
 
-        fig.set_size_inches(9.65, 6.55)
-        ax.set_position([.018, .025, .56, .825])
+        fig.set_size_inches(8.5, 6.55)
+        ax.set_position([.02, .025, .636, .825])
         fig.suptitle("Routes through the empty MiniGrid", y=.977, fontsize=22, weight="bold")
         fig.text(.5, .902, f"1 line = 1% of {total:,} episodes per method",
                  ha="center", va="center", fontsize=17, color="#202832")
-        handles = [Line2D([], [], color=color, lw=5, label=name)
+        # Match the report's shorthand while retaining the original CSV method key.
+        labels = {"State + policy entropy": "State entropy"}
+        handles = [Line2D([], [], color=color, lw=5, label=labels.get(name, name))
                    for name, color in COLORS.items()]
         ax.legend(handles=handles, loc="center left", bbox_to_anchor=(1.028, .5),
                   frameon=False, fontsize=20, handlelength=1.5, handletextpad=.6,
