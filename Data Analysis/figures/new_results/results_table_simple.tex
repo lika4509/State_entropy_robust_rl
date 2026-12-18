@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\caption{Mean MiniGrid success rates (\%) at 200 steps across 20 training seeds, with 96\% confidence intervals in brackets. Bold values indicate the highest mean success rate. Asterisks denote our extensions.}
+\label{tab:minigrid_results}
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Perturbation} & \textbf{Unregularized} & \textbf{Policy entropy} & \textbf{State entropy} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Claim 3: Spatial perturbations}} \\
+\addlinespace[3pt]
+Wall & 5.86 [0.00, 16.81] & 45.06 [28.14, 61.98] & \textbf{90.24} [84.73, 95.76] \\
+Varied walls$^{*}$ & 46.06 [44.06, 48.05] & 64.38 [61.03, 67.72] & \textbf{76.92} [72.30, 81.54] \\
+7 random blocks & 32.07 [28.51, 35.64] & 57.40 [52.12, 62.68] & \textbf{71.09} [66.61, 75.56] \\
+10 random blocks$^{*}$ & 7.84 [6.72, 8.95] & 46.24 [39.51, 52.96] & \textbf{66.04} [60.24, 71.83] \\
+15 random blocks$^{*}$ & 2.66 [2.03, 3.29] & 30.26 [24.38, 36.14] & \textbf{46.04} [40.08, 51.99] \\
+20 random blocks$^{*}$ & 0.92 [0.58, 1.26] & 18.61 [13.57, 23.65] & \textbf{32.47} [27.57, 37.37] \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Claim 4: Reward perturbations}} \\
+\addlinespace[3pt]
+Reward shift & 2.40 [0.00, 6.81] & 76.55 [62.26, 90.84] & \textbf{91.65} [83.90, 99.40] \\
+Corner goals$^{*}$ & 100.00 [100.00, 100.00] & 100.00 [100.00, 100.00] & 100.00 [100.00, 100.00] \\
+\bottomrule
+\end{tabular}
+\end{table}
